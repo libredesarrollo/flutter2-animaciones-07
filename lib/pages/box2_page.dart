@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Box2Page extends StatefulWidget {
   static const String route = "/box2";
@@ -29,8 +29,12 @@ class _Box2PageState extends State<Box2Page> {
           _width = random.nextInt(200).toDouble();
           _height = random.nextInt(200).toDouble();
 
-          _color = Color.fromRGBO(random.nextInt(256), random.nextInt(256),
-              random.nextInt(256), random.nextDouble());
+          _color = Color.fromRGBO(
+            random.nextInt(256),
+            random.nextInt(256),
+            random.nextInt(256),
+            random.nextDouble(),
+          );
 
           _offset = Offset(
             random.nextInt(15).toDouble(),
@@ -40,19 +44,21 @@ class _Box2PageState extends State<Box2Page> {
           setState(() {});
         },
       ),
-      appBar: AppBar(
-        title: Text("AnimatedContainer"),
-      ),
+      appBar: AppBar(title: Text("AnimatedContainer")),
       body: Center(
         child: AnimatedContainer(
           duration: Duration(milliseconds: 500),
           decoration: BoxDecoration(
-              color: _color,
-              borderRadius: _borderRadius,
-              boxShadow: [
-                BoxShadow(
-                    offset: _offset, color: Colors.black38, blurRadius: random.nextInt(50).toDouble())
-              ]),
+            color: _color,
+            borderRadius: _borderRadius,
+            boxShadow: [
+              BoxShadow(
+                offset: _offset,
+                color: Colors.black38,
+                blurRadius: random.nextInt(50).toDouble(),
+              ),
+            ],
+          ),
           width: _width,
           height: _height,
           child: Text("$_width x $_height"),

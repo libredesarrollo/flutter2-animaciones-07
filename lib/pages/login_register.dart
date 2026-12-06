@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgets_07/widgets/custom_text_field.dart';
 
 class LoginRegister extends StatefulWidget {
@@ -20,20 +20,22 @@ class _LoginRegisterState extends State<LoginRegister>
 
   @override
   void initState() {
-    _animationController =
-        AnimationController(vsync: this, duration: Duration(milliseconds: 300));
+    _animationController = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: 300),
+    );
 
-    _heightAnimation = Tween<Size>(
-      begin: Size(double.infinity, 320),
-      end: Size(double.infinity, 370),
-    ).animate(
-        CurvedAnimation(curve: Curves.linear, parent: _animationController));
+    _heightAnimation =
+        Tween<Size>(
+          begin: Size(double.infinity, 320),
+          end: Size(double.infinity, 370),
+        ).animate(
+          CurvedAnimation(curve: Curves.linear, parent: _animationController),
+        );
 
-    _opaicityAnimation = Tween<double>(
-      begin: 1.0,
-      end: 0.0,
-    ).animate(
-        CurvedAnimation(curve: Curves.linear, parent: _animationController));
+    _opaicityAnimation = Tween<double>(begin: 1.0, end: 0.0).animate(
+      CurvedAnimation(curve: Curves.linear, parent: _animationController),
+    );
 
     super.initState();
   }
@@ -41,9 +43,7 @@ class _LoginRegisterState extends State<LoginRegister>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("App widgets"),
-      ),
+      appBar: AppBar(title: Text("App widgets")),
       body: AnimatedContainer(
         //height: _loginView ? 300 : 350,
         duration: Duration(milliseconds: 300),
@@ -54,26 +54,20 @@ class _LoginRegisterState extends State<LoginRegister>
             padding: const EdgeInsets.all(8.0),
             child: Column(
               children: [
-                CustomTextField(
-                  icon: Icons.person,
-                  placeholder: "Usuario",
-                ),
-                SizedBox(
-                  height: 15,
-                ),
+                CustomTextField(icon: Icons.person, placeholder: "Usuario"),
+                SizedBox(height: 15),
                 CustomTextField(
                   icon: Icons.lock,
                   placeholder: "Contraseña",
                   obscureText: true,
                 ),
-                SizedBox(
-                  height: 15,
-                ),
+                SizedBox(height: 15),
                 AnimatedContainer(
                   duration: Duration(milliseconds: 300),
                   constraints: BoxConstraints(
-                      minHeight: _loginView ? 0 : 60,
-                      maxHeight: _loginView ? 0 : 120),
+                    minHeight: _loginView ? 0 : 60,
+                    maxHeight: _loginView ? 0 : 120,
+                  ),
                   child: FadeTransition(
                     opacity: _opaicityAnimation,
                     //visible: !_loginView,
@@ -85,31 +79,29 @@ class _LoginRegisterState extends State<LoginRegister>
                   ),
                 ),
                 ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.primary,
-                      foregroundColor: Colors.white,
-                    ),
-                    child: Text(
-                      _loginView ? "Login" : "Registrarse",
-                    ),
-                    onPressed: () {}),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(context).colorScheme.primary,
+                    foregroundColor: Colors.white,
+                  ),
+                  child: Text(_loginView ? "Login" : "Registrarse"),
+                  onPressed: () {},
+                ),
                 Spacer(),
                 SwitchListTile(
-                    title: Text(
-                      _loginView ? "Login" : "Registrarse",
-                    ),
-                    value: _loginView,
-                    onChanged: (value) {
-                      setState(() {
-                        _loginView = value;
+                  title: Text(_loginView ? "Login" : "Registrarse"),
+                  value: _loginView,
+                  onChanged: (value) {
+                    setState(() {
+                      _loginView = value;
 
-                        if (_loginView) {
-                          _animationController.forward();
-                        } else {
-                          _animationController.reverse();
-                        }
-                      });
-                    })
+                      if (_loginView) {
+                        _animationController.forward();
+                      } else {
+                        _animationController.reverse();
+                      }
+                    });
+                  },
+                ),
               ],
             ),
           ),

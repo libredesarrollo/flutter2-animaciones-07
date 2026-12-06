@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgets_07/pages/box2_page.dart';
 import 'package:widgets_07/pages/box_page.dart';
 import 'package:widgets_07/pages/images_page.dart';
@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
       title: 'App widgets',
       debugShowCheckedModeBanner: false,
       initialRoute: BoxPage.route,
-      theme:  ThemeData(
+      theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.purple,
           primary: Colors.purple,
@@ -27,10 +27,10 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
       ),
       routes: {
-        LoginRegister.route : (_) => LoginRegister(),
-        BoxPage.route : (_) => BoxPage(),
-        Box2Page.route : (_) => Box2Page(),
-        ImagesPage.route : (_) => ImagesPage(),
+        LoginRegister.route: (_) => LoginRegister(),
+        BoxPage.route: (_) => BoxPage(),
+        Box2Page.route: (_) => Box2Page(),
+        ImagesPage.route: (_) => ImagesPage(),
       },
     );
   }
